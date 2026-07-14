@@ -592,4 +592,8 @@
     <string name="doze_peek_title">AOD Peek</string>
     <string name="doze_peek_summary">Show ambient display briefly when the screen turns off</string>
     <string name="doze_peek_duration_title">Peek duration</string>
+	
+	<!-- AOD Peek -->
+    <string name="doze_pulse_on_pick_up_title">Raise to Wake</string>
+    <string name="doze_pulse_on_pick_up_summary">Turns the screen on when lifted</string>
 </resources>

@@ -54,6 +54,12 @@
         android:defaultValue="5"
         android:dependency="doze_peek"
         android:summary="%s" />
+		
+	<com.infinity.support.preferences.SecureSettingListPreference
+		android:key="doze_pulse_on_pick_up"
+		android:title="@string/doze_pulse_on_pick_up_title"
+		android:summary="@string/doze_pulse_on_pick_up_summary"
+		android:persistent="false" />
 
     <lineageos.preference.RemotePreference
         android:key="doze_device_settings"
