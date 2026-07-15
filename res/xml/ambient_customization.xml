@@ -55,7 +55,7 @@
         android:dependency="doze_peek"
         android:summary="%s" />
 		
-	<com.infinity.support.preferences.SecureSettingListPreference
+	<com.infinity.support.preferences.SecureSettingSwitchPreference
 		android:key="doze_pulse_on_pick_up"
 		android:title="@string/doze_pulse_on_pick_up_title"
 		android:summary="@string/doze_pulse_on_pick_up_summary"
