@@ -62,7 +62,6 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
     private static final String KEY_CUSTOM_AOD_IMAGE = "lockscreen_custom_image";
     private static final String KEY_PULSE_ON_NEW_TRACKS = "pulse_on_new_tracks";
     
-    // Kept as doze_pulse_on_pick_up per your ADB confirmation!
     private static final String KEY_PULSE_ON_PICK_UP = "doze_pulse_on_pick_up";
 
     private static final int CUSTOM_IMAGE_REQUEST_CODE = 1001;
@@ -96,7 +95,6 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
         mPulseOnNewTracksPreference = (SwitchPreferenceCompat) findPreference(KEY_PULSE_ON_NEW_TRACKS);
         mPulseOnPickUp = (SwitchPreferenceCompat) findPreference(KEY_PULSE_ON_PICK_UP);
 
-        // Hides Always-On Display specific features if unsupported
         if (!Utils.isDozeAlwaysOnAvailable(context)) {
             getPreferenceScreen().removePreference(mDozeAlwaysOnPreference);
             getPreferenceScreen().removePreference(mDozeAlwaysOnSchedulePreference);
@@ -117,8 +115,7 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
                 mDozeOnChargePreference.setChecked(dozeOnCharge);
                 mDozeOnChargePreference.setOnPreferenceChangeListener(this);
             }
-
-            // REGISTER THE LISTENER: This ensures toggling the switch actually triggers onPreferenceChange
+                
             if (mPulseOnPickUp != null) {
                 mPulseOnPickUp.setOnPreferenceChangeListener(this);
             }
@@ -281,7 +278,6 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
             mPulseOnNewTracksPreference.setChecked(pulseOnNewTracks);
         }
 
-        // READ: This queries the database when settings opens, keeping the switch correctly aligned!
         if (mPulseOnPickUp != null && Utils.isDozeAlwaysOnAvailable(context)) {
             boolean pulseOnPickUp = Settings.Secure.getIntForUser(resolver,
                     KEY_PULSE_ON_PICK_UP,
