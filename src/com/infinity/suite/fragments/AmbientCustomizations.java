@@ -13,7 +13,6 @@
  *
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
- *
  */
 
 package com.infinity.suite.fragments;
@@ -43,7 +42,6 @@ import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
-
 import com.infinity.suite.fragments.doze.EdgeLightSettings;
 import com.infinity.suite.fragments.doze.Utils;
 import com.infinity.suite.utils.ImageUtils;
@@ -63,7 +61,9 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
     private static final String KEY_DOZE_ON_CHARGE = "doze_on_charge";
     private static final String KEY_CUSTOM_AOD_IMAGE = "lockscreen_custom_image";
     private static final String KEY_PULSE_ON_NEW_TRACKS = "pulse_on_new_tracks";
+    
     private static final String KEY_PULSE_ON_PICK_UP = "doze_pulse_on_pick_up";
+
     private static final int CUSTOM_IMAGE_REQUEST_CODE = 1001;
 
     private SwitchPreferenceCompat mDozeEnabledPreference;
@@ -71,7 +71,6 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
     private SwitchPreferenceCompat mDozeOnChargePreference;
     private SwitchPreferenceCompat mPulseOnNewTracksPreference;
     private SwitchPreferenceCompat mPulseOnPickUp;
-
     private Preference mDozeAlwaysOnSchedulePreference;
     private Preference mCustomImagePreference;
 
@@ -84,7 +83,10 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
         ContentResolver resolver = context.getContentResolver();
 
         mDozeEnabledPreference = (SwitchPreferenceCompat) findPreference(KEY_DOZE_ENABLED);
-        mDozeEnabledPreference.setChecked(Utils.isDozeEnabled(context));
+        if (mDozeEnabledPreference != null) {
+            mDozeEnabledPreference.setChecked(Utils.isDozeEnabled(context));
+            mDozeEnabledPreference.setOnPreferenceChangeListener(this);
+        }
 
         mDozeAlwaysOnPreference = (SwitchPreferenceCompat) findPreference(KEY_DOZE_ALWAYS_ON);
         mDozeAlwaysOnSchedulePreference = findPreference(KEY_DOZE_ALWAYS_ON_SCHEDULE);
@@ -93,7 +95,6 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
         mPulseOnNewTracksPreference = (SwitchPreferenceCompat) findPreference(KEY_PULSE_ON_NEW_TRACKS);
         mPulseOnPickUp = (SwitchPreferenceCompat) findPreference(KEY_PULSE_ON_PICK_UP);
 
-        // Hides always on toggle if device doesn't support it (based on config_dozeAlwaysOnDisplayAvailable overlay)
         if (!Utils.isDozeAlwaysOnAvailable(context)) {
             getPreferenceScreen().removePreference(mDozeAlwaysOnPreference);
             getPreferenceScreen().removePreference(mDozeAlwaysOnSchedulePreference);
@@ -102,15 +103,27 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
             getPreferenceScreen().removePreference(findPreference("custom_aod_image_enabled"));
             if (mCustomImagePreference != null) getPreferenceScreen().removePreference(mCustomImagePreference);
         } else {
-            mDozeAlwaysOnPreference.setChecked(Utils.isDozeAlwaysOnEnabled(context));
-            mDozeAlwaysOnPreference.setOnPreferenceChangeListener(this);
+            if (mDozeAlwaysOnPreference != null) {
+                mDozeAlwaysOnPreference.setChecked(Utils.isDozeAlwaysOnEnabled(context));
+                mDozeAlwaysOnPreference.setOnPreferenceChangeListener(this);
+            }
 
-            boolean dozeOnCharge = Settings.Secure.getIntForUser(resolver,
-                    Settings.Secure.DOZE_ON_CHARGE,
-                    0, UserHandle.USER_CURRENT) != 0;
-            mDozeOnChargePreference.setChecked(dozeOnCharge);
-
+            if (mDozeOnChargePreference != null) {
+                boolean dozeOnCharge = Settings.Secure.getIntForUser(resolver,
+                        Settings.Secure.DOZE_ON_CHARGE,
+                        0, UserHandle.USER_CURRENT) != 0;
+                mDozeOnChargePreference.setChecked(dozeOnCharge);
+                mDozeOnChargePreference.setOnPreferenceChangeListener(this);
+            }
+                
+            if (mPulseOnPickUp != null) {
+                mPulseOnPickUp.setOnPreferenceChangeListener(this);
+            }
             updateCustomImagePreference();
+        }
+
+        if (mPulseOnNewTracksPreference != null) {
+            mPulseOnNewTracksPreference.setOnPreferenceChangeListener(this);
         }
 
         updatePreferenceStates();
@@ -120,17 +133,37 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         Context context = getContext();
         ContentResolver resolver = context.getContentResolver();
+        boolean value = (Boolean) newValue;
+        String key = preference.getKey();
 
-        if (preference == mDozeAlwaysOnPreference) {
-            boolean value = (Boolean) newValue;
-            Settings.Secure.putIntForUser(resolver, Settings.Secure.DOZE_ALWAYS_ON, 
-                 value ? 1 : 0, UserHandle.USER_CURRENT);
-            return true;
+        if (key == null) return false;
+
+        switch (key) {
+            case KEY_DOZE_ENABLED:
+                Settings.Secure.putIntForUser(resolver, Settings.Secure.DOZE_ENABLED,
+                        value ? 1 : 0, UserHandle.USER_CURRENT);
+                return true;
+            case KEY_DOZE_ALWAYS_ON:
+                Settings.Secure.putIntForUser(resolver, Settings.Secure.DOZE_ALWAYS_ON,
+                        value ? 1 : 0, UserHandle.USER_CURRENT);
+                return true;
+            case KEY_DOZE_ON_CHARGE:
+                Settings.Secure.putIntForUser(resolver, Settings.Secure.DOZE_ON_CHARGE,
+                        value ? 1 : 0, UserHandle.USER_CURRENT);
+                return true;
+            case KEY_PULSE_ON_NEW_TRACKS:
+                Settings.Secure.putIntForUser(resolver, KEY_PULSE_ON_NEW_TRACKS,
+                        value ? 1 : 0, UserHandle.USER_CURRENT);
+                return true;
+            case KEY_PULSE_ON_PICK_UP:
+                // WRITE: This actually writes the change back to the database when clicked
+                Settings.Secure.putIntForUser(resolver, KEY_PULSE_ON_PICK_UP,
+                        value ? 1 : 0, UserHandle.USER_CURRENT);
+                return true;
+            default:
+                return false;
         }
-        return false;
     }
-
-
 
     public static void reset(Context mContext) {
         ContentResolver resolver = mContext.getContentResolver();
@@ -146,18 +179,18 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
                 Settings.Secure.DOZE_ALWAYS_ON_AUTO_MODE, 0, UserHandle.USER_CURRENT);
         Settings.Secure.putIntForUser(resolver,
                 Settings.Secure.DOZE_ON_CHARGE, 0, UserHandle.USER_CURRENT);
+        Settings.Secure.putIntForUser(resolver,
+                KEY_PULSE_ON_PICK_UP, 0, UserHandle.USER_CURRENT);
         EdgeLightSettings.Companion.reset(mContext);
     }
 
     private void updateCustomImagePreference() {
         if (mCustomImagePreference == null) return;
-
         int clockStyle = Settings.Secure.getIntForUser(
                 getContext().getContentResolver(),
-            Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE, 0, UserHandle.USER_CURRENT);
+                Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE, 0, UserHandle.USER_CURRENT);
         String imagePath = Settings.System.getString(
                 getContext().getContentResolver(), "custom_aod_image_uri");
-
         if (imagePath != null && clockStyle > 0) {
             mCustomImagePreference.setSummary(imagePath);
             mCustomImagePreference.setEnabled(true);
@@ -220,13 +253,36 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
     }
 
     private void updatePreferenceStates() {
-        ContentResolver resolver = getContext().getContentResolver();
+        Context context = getContext();
+        ContentResolver resolver = context.getContentResolver();
+
+        if (mDozeEnabledPreference != null) {
+            mDozeEnabledPreference.setChecked(Utils.isDozeEnabled(context));
+        }
+
+        if (mDozeAlwaysOnPreference != null && Utils.isDozeAlwaysOnAvailable(context)) {
+            mDozeAlwaysOnPreference.setChecked(Utils.isDozeAlwaysOnEnabled(context));
+        }
+
+        if (mDozeOnChargePreference != null && Utils.isDozeAlwaysOnAvailable(context)) {
+            boolean dozeOnCharge = Settings.Secure.getIntForUser(resolver,
+                    Settings.Secure.DOZE_ON_CHARGE,
+                    0, UserHandle.USER_CURRENT) != 0;
+            mDozeOnChargePreference.setChecked(dozeOnCharge);
+        }
 
         if (mPulseOnNewTracksPreference != null) {
             boolean pulseOnNewTracks = Settings.Secure.getIntForUser(resolver,
                     KEY_PULSE_ON_NEW_TRACKS,
                     0, UserHandle.USER_CURRENT) != 0;
             mPulseOnNewTracksPreference.setChecked(pulseOnNewTracks);
+        }
+
+        if (mPulseOnPickUp != null && Utils.isDozeAlwaysOnAvailable(context)) {
+            boolean pulseOnPickUp = Settings.Secure.getIntForUser(resolver,
+                    KEY_PULSE_ON_PICK_UP,
+                    0, UserHandle.USER_CURRENT) != 0;
+            mPulseOnPickUp.setChecked(pulseOnPickUp);
         }
     }
 
@@ -240,11 +296,9 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
      */
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
             new BaseSearchIndexProvider(R.xml.ambient_customization) {
-
                 @Override
                 public List<String> getNonIndexableKeys(Context context) {
                     List<String> keys = super.getNonIndexableKeys(context);
-
                     if (!Utils.isDozeAlwaysOnAvailable(context)) {
                         keys.add(KEY_DOZE_ALWAYS_ON);
                         keys.add(KEY_DOZE_ALWAYS_ON_SCHEDULE);
@@ -252,7 +306,6 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
                         keys.add("custom_aod_image_enabled");
                         keys.add(KEY_CUSTOM_AOD_IMAGE);
                     }
-
                     return keys;
                 }
             };
