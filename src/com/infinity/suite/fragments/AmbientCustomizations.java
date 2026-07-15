@@ -91,7 +91,7 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
         mDozeOnChargePreference = (SwitchPreferenceCompat) findPreference(KEY_DOZE_ON_CHARGE);
         mCustomImagePreference = findPreference(KEY_CUSTOM_AOD_IMAGE);
         mPulseOnNewTracksPreference = (SwitchPreferenceCompat) findPreference(KEY_PULSE_ON_NEW_TRACKS);
-        mPulseOnPickUp = (SwitchPreference) findPreference(KEY_PULSE_ON_PICK_UP);
+        mPulseOnPickUp = (SwitchPreferenceCompat) findPreference(KEY_PULSE_ON_PICK_UP);
 
         // Hides always on toggle if device doesn't support it (based on config_dozeAlwaysOnDisplayAvailable overlay)
         if (!Utils.isDozeAlwaysOnAvailable(context)) {
