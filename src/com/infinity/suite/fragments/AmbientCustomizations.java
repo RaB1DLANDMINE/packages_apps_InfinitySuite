@@ -63,12 +63,14 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
     private static final String KEY_DOZE_ON_CHARGE = "doze_on_charge";
     private static final String KEY_CUSTOM_AOD_IMAGE = "lockscreen_custom_image";
     private static final String KEY_PULSE_ON_NEW_TRACKS = "pulse_on_new_tracks";
+    private static final String KEY_PULSE_ON_PICK_UP = "doze_pulse_on_pick_up";
     private static final int CUSTOM_IMAGE_REQUEST_CODE = 1001;
 
     private SwitchPreferenceCompat mDozeEnabledPreference;
     private SwitchPreferenceCompat mDozeAlwaysOnPreference;
     private SwitchPreferenceCompat mDozeOnChargePreference;
     private SwitchPreferenceCompat mPulseOnNewTracksPreference;
+    private SwitchPreferenceCompat mPulseOnPickUp;
 
     private Preference mDozeAlwaysOnSchedulePreference;
     private Preference mCustomImagePreference;
@@ -89,12 +91,14 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
         mDozeOnChargePreference = (SwitchPreferenceCompat) findPreference(KEY_DOZE_ON_CHARGE);
         mCustomImagePreference = findPreference(KEY_CUSTOM_AOD_IMAGE);
         mPulseOnNewTracksPreference = (SwitchPreferenceCompat) findPreference(KEY_PULSE_ON_NEW_TRACKS);
+        mPulseOnPickUp = (SwitchPreference) findPreference(KEY_PULSE_ON_PICK_UP);
 
         // Hides always on toggle if device doesn't support it (based on config_dozeAlwaysOnDisplayAvailable overlay)
         if (!Utils.isDozeAlwaysOnAvailable(context)) {
             getPreferenceScreen().removePreference(mDozeAlwaysOnPreference);
             getPreferenceScreen().removePreference(mDozeAlwaysOnSchedulePreference);
             getPreferenceScreen().removePreference(mDozeOnChargePreference);
+            getPreferenceScreen().removePreference(mPulseOnPickUp);
             getPreferenceScreen().removePreference(findPreference("custom_aod_image_enabled"));
             if (mCustomImagePreference != null) getPreferenceScreen().removePreference(mCustomImagePreference);
         } else {
