@@ -156,7 +156,7 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
                         value ? 1 : 0, UserHandle.USER_CURRENT);
                 return true;
             case KEY_PULSE_ON_PICK_UP:
-                Settings.Secure.putIntForUser(resolver, Settings.Secure.DOZE_PULSE_ON_PICK_UP,
+                Settings.Secure.putIntForUser(resolver, KEY_PULSE_ON_PICK_UP,
                         value ? 1 : 0, UserHandle.USER_CURRENT);
                 return true;
             default:
@@ -277,7 +277,7 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
 
         if (mPulseOnPickUp != null && Utils.isDozeAlwaysOnAvailable(context)) {
             boolean pulseOnPickUp = Settings.Secure.getIntForUser(resolver,
-                    Settings.Secure.DOZE_PULSE_ON_PICK_UP,
+                    KEY_PULSE_ON_PICK_UP,
                     0, UserHandle.USER_CURRENT) != 0;
             mPulseOnPickUp.setChecked(pulseOnPickUp);
         }
