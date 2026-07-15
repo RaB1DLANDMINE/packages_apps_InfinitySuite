@@ -134,29 +134,34 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
         Context context = getContext();
         ContentResolver resolver = context.getContentResolver();
         boolean value = (Boolean) newValue;
+        String key = preference.getKey();
 
-        if (preference == mDozeEnabledPreference) {
-            Settings.Secure.putIntForUser(resolver, Settings.Secure.DOZE_ENABLED,
-                    value ? 1 : 0, UserHandle.USER_CURRENT);
-            return true;
-        } else if (preference == mDozeAlwaysOnPreference) {
-            Settings.Secure.putIntForUser(resolver, Settings.Secure.DOZE_ALWAYS_ON,
-                    value ? 1 : 0, UserHandle.USER_CURRENT);
-            return true;
-        } else if (preference == mDozeOnChargePreference) {
-            Settings.Secure.putIntForUser(resolver, Settings.Secure.DOZE_ON_CHARGE,
-                    value ? 1 : 0, UserHandle.USER_CURRENT);
-            return true;
-        } else if (preference == mPulseOnNewTracksPreference) {
-            Settings.Secure.putIntForUser(resolver, KEY_PULSE_ON_NEW_TRACKS,
-                    value ? 1 : 0, UserHandle.USER_CURRENT);
-            return true;
-        } else if (preference == mPulseOnPickUp) {
-            Settings.Secure.putIntForUser(resolver, Settings.Secure.DOZE_PULSE_ON_PICK_UP,
-                    value ? 1 : 0, UserHandle.USER_CURRENT);
-            return true;
+        if (key == null) return false;
+
+        switch (key) {
+            case KEY_DOZE_ENABLED:
+                Settings.Secure.putIntForUser(resolver, Settings.Secure.DOZE_ENABLED,
+                        value ? 1 : 0, UserHandle.USER_CURRENT);
+                return true;
+            case KEY_DOZE_ALWAYS_ON:
+                Settings.Secure.putIntForUser(resolver, Settings.Secure.DOZE_ALWAYS_ON,
+                        value ? 1 : 0, UserHandle.USER_CURRENT);
+                return true;
+            case KEY_DOZE_ON_CHARGE:
+                Settings.Secure.putIntForUser(resolver, Settings.Secure.DOZE_ON_CHARGE,
+                        value ? 1 : 0, UserHandle.USER_CURRENT);
+                return true;
+            case KEY_PULSE_ON_NEW_TRACKS:
+                Settings.Secure.putIntForUser(resolver, KEY_PULSE_ON_NEW_TRACKS,
+                        value ? 1 : 0, UserHandle.USER_CURRENT);
+                return true;
+            case KEY_PULSE_ON_PICK_UP:
+                Settings.Secure.putIntForUser(resolver, Settings.Secure.DOZE_PULSE_ON_PICK_UP,
+                        value ? 1 : 0, UserHandle.USER_CURRENT);
+                return true;
+            default:
+                return false;
         }
-        return false;
     }
 
     public static void reset(Context mContext) {
