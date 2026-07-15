@@ -61,6 +61,8 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
     private static final String KEY_DOZE_ON_CHARGE = "doze_on_charge";
     private static final String KEY_CUSTOM_AOD_IMAGE = "lockscreen_custom_image";
     private static final String KEY_PULSE_ON_NEW_TRACKS = "pulse_on_new_tracks";
+    
+    // Kept as doze_pulse_on_pick_up per your ADB confirmation!
     private static final String KEY_PULSE_ON_PICK_UP = "doze_pulse_on_pick_up";
 
     private static final int CUSTOM_IMAGE_REQUEST_CODE = 1001;
@@ -94,7 +96,7 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
         mPulseOnNewTracksPreference = (SwitchPreferenceCompat) findPreference(KEY_PULSE_ON_NEW_TRACKS);
         mPulseOnPickUp = (SwitchPreferenceCompat) findPreference(KEY_PULSE_ON_PICK_UP);
 
-        // Hides always on toggle if device doesn't support it (based on config_dozeAlwaysOnDisplayAvailable overlay)
+        // Hides Always-On Display specific features if unsupported
         if (!Utils.isDozeAlwaysOnAvailable(context)) {
             getPreferenceScreen().removePreference(mDozeAlwaysOnPreference);
             getPreferenceScreen().removePreference(mDozeAlwaysOnSchedulePreference);
@@ -116,6 +118,7 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
                 mDozeOnChargePreference.setOnPreferenceChangeListener(this);
             }
 
+            // REGISTER THE LISTENER: This ensures toggling the switch actually triggers onPreferenceChange
             if (mPulseOnPickUp != null) {
                 mPulseOnPickUp.setOnPreferenceChangeListener(this);
             }
@@ -156,6 +159,7 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
                         value ? 1 : 0, UserHandle.USER_CURRENT);
                 return true;
             case KEY_PULSE_ON_PICK_UP:
+                // WRITE: This actually writes the change back to the database when clicked
                 Settings.Secure.putIntForUser(resolver, KEY_PULSE_ON_PICK_UP,
                         value ? 1 : 0, UserHandle.USER_CURRENT);
                 return true;
@@ -178,6 +182,8 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
                 Settings.Secure.DOZE_ALWAYS_ON_AUTO_MODE, 0, UserHandle.USER_CURRENT);
         Settings.Secure.putIntForUser(resolver,
                 Settings.Secure.DOZE_ON_CHARGE, 0, UserHandle.USER_CURRENT);
+        Settings.Secure.putIntForUser(resolver,
+                KEY_PULSE_ON_PICK_UP, 0, UserHandle.USER_CURRENT);
         EdgeLightSettings.Companion.reset(mContext);
     }
 
@@ -275,6 +281,7 @@ public class AmbientCustomizations extends SettingsPreferenceFragment implements
             mPulseOnNewTracksPreference.setChecked(pulseOnNewTracks);
         }
 
+        // READ: This queries the database when settings opens, keeping the switch correctly aligned!
         if (mPulseOnPickUp != null && Utils.isDozeAlwaysOnAvailable(context)) {
             boolean pulseOnPickUp = Settings.Secure.getIntForUser(resolver,
                     KEY_PULSE_ON_PICK_UP,
