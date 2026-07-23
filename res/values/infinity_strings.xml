@@ -596,4 +596,8 @@
 	<!-- AOD Peek -->
     <string name="doze_pulse_on_pick_up_title">Raise to Wake</string>
     <string name="doze_pulse_on_pick_up_summary">Turns the screen on when lifted</string>
+
+    <!-- Glass UI -->
+    <string name="glass_ui_title">Glass UI</string>
+    <string name="glass_ui_summary">Frosted, translucent glass style for Quick Settings, the volume panel and Settings</string>
 </resources>

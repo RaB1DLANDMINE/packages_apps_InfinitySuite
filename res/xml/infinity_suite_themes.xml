@@ -29,6 +29,13 @@
             android:targetClass="com.android.axion.axthemestore.MainActivity" />
     </Preference>
 
+    <!-- Glass UI look: frosted/translucent glass across QS, volume panel and Settings. Off by default. -->
+    <com.infinity.support.preferences.SystemSettingSwitchPreference
+        android:key="glass_ui"
+        android:title="@string/glass_ui_title"
+        android:summary="@string/glass_ui_summary"
+        android:defaultValue="false" />
+
     <!-- Settings Icons-->
     <Preference
         android:key="settings_icon"
