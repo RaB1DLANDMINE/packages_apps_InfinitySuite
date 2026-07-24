@@ -559,6 +559,10 @@
     <string name="keyguard_affordance_single_tap_title">Single tap for lockscreen shortcut buttons</string>
     <string name="keyguard_affordance_single_tap_summary">Enable single tap behaviour instead of hold for lockscreen shortcut buttons</string>
 
+    <!-- Lock screen always portrait -->
+    <string name="lockscreen_always_portrait_title">Always portrait</string>
+    <string name="lockscreen_always_portrait_summary">Keep the lock screen in portrait orientation, even when auto-rotate is on</string>
+
     <!-- QS Panel style -->
     <string name="qs_panel_style_title">QS tiles style</string>
 

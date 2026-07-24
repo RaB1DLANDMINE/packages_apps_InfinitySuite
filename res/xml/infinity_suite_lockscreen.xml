@@ -107,6 +107,13 @@
             android:summary="@string/keyguard_affordance_single_tap_summary"
             android:defaultValue="false" />
 
+        <SwitchPreferenceCompat
+            android:key="lockscreen_always_portrait"
+            android:title="@string/lockscreen_always_portrait_title"
+            android:summary="@string/lockscreen_always_portrait_summary"
+            android:persistent="false"
+            android:defaultValue="true" />
+
         <com.infinity.support.preferences.OverlaySwitchPreference
             android:key="com.android.system.bouncer.monet"
             android:title="@string/monet_themed_bouncer_title"

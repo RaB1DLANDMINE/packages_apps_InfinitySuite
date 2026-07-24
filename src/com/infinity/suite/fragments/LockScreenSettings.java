@@ -67,6 +67,7 @@ public class LockScreenSettings extends SettingsPreferenceFragment
     private static final String KEY_CLOCK_COLOR_MODE = "lock_screen_custom_clock_color_mode";
     private static final String KEY_CLOCK_CUSTOM_COLOR = "lock_screen_custom_clock_custom_color";
     private static final String COLOR_MODE_CUSTOM = "custom";
+    private static final String KEY_ALWAYS_PORTRAIT = "lockscreen_always_portrait";
 
     private PreferenceCategory mFingerprintCategory;
     private Preference mRippleEffect;
@@ -75,6 +76,7 @@ public class LockScreenSettings extends SettingsPreferenceFragment
     private ColorPickerPreference mClockCustomColor;
 
     private SwitchPreferenceCompat mWeather;
+    private SwitchPreferenceCompat mAlwaysPortrait;
 
     private boolean hasUdfpsSupport(Context context) {
         return Utils.isPackageInstalled(context, UDFPS_PACKAGE);
@@ -106,6 +108,17 @@ public class LockScreenSettings extends SettingsPreferenceFragment
 
         mWeather = (SwitchPreferenceCompat) findPreference(KEY_WEATHER);
         mWeather.setOnPreferenceChangeListener(this);
+
+        mAlwaysPortrait = (SwitchPreferenceCompat) findPreference(KEY_ALWAYS_PORTRAIT);
+        if (mAlwaysPortrait != null) {
+            // "Always portrait" ON means lock screen rotation is disabled
+            // (LOCKSCREEN_ROTATION == 0). Default 0 keeps the lock screen portrait.
+            boolean rotationAllowed = LineageSettings.System.getInt(
+                    getContext().getContentResolver(),
+                    LineageSettings.System.LOCKSCREEN_ROTATION, 0) != 0;
+            mAlwaysPortrait.setChecked(!rotationAllowed);
+            mAlwaysPortrait.setOnPreferenceChangeListener(this);
+        }
 
         mClockCustomColor = findPreference(KEY_CLOCK_CUSTOM_COLOR);
         initClockCustomColorPreference();
@@ -162,6 +175,12 @@ public class LockScreenSettings extends SettingsPreferenceFragment
             mWeather.setChecked((Boolean)newValue);
             SystemUtils.showSystemUiRestartDialog(getContext());
             return true;
+        } else if (preference == mAlwaysPortrait) {
+            boolean alwaysPortrait = (Boolean) newValue;
+            // ON -> disable rotation (0), OFF -> allow rotation (1)
+            LineageSettings.System.putInt(getContext().getContentResolver(),
+                    LineageSettings.System.LOCKSCREEN_ROTATION, alwaysPortrait ? 0 : 1);
+            return true;
         } else if (preference == mClockColorMode) {
             updateCustomColorPickerVisibility((String) newValue);
             return true;
@@ -212,6 +231,8 @@ public class LockScreenSettings extends SettingsPreferenceFragment
                 Settings.System.AMBIENT_MEDIA_ART_ENABLED, 0, UserHandle.USER_CURRENT);
         Settings.System.putIntForUser(resolver,
                 Settings.System.SCREEN_OFF_ANIMATION, 0, UserHandle.USER_CURRENT);
+        LineageSettings.System.putInt(resolver,
+                LineageSettings.System.LOCKSCREEN_ROTATION, 0);
         PulseSettings.reset(mContext);
     }
 
