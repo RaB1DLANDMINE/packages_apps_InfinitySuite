@@ -66,7 +66,7 @@
     <string name="hardware_keys_home_key_title">Home button</string>
     <string name="hardware_keys_back_key_title">Back button</string>
     <string name="hardware_keys_menu_key_title">Menu button</string>
-    <string name="hardware_keys_assist_key_title">Search button</string>
+    <string name="hardware_keys_assist_key_title">Plus Key</string>
     <string name="hardware_keys_appswitch_key_title">Recents button</string>
     <string name="hardware_keys_camera_key_title">Camera button</string>
     <string name="hardware_keys_volume_keys_title">Volume buttons</string>
@@ -93,6 +93,10 @@
     <string name="hardware_keys_action_notifications_panel">Toggle notifications panel</string>
     <string name="hardware_keys_action_expand_qs_panel">Expand QS panel</string>
     <string name="hardware_keys_action_ringer_modes">Change ringer mode</string>
+    <string name="hardware_keys_action_camera_shutter">Camera app / shutter</string>
+    <!-- Plus Key top-level Settings entry -->
+    <string name="plus_key_title">Plus Key</string>
+    <string name="plus_key_summary">Customize what the Plus Key does when pressed and held</string>
     <string name="home_answer_call_title">Answer call</string>
     <string name="home_answer_call_summary">Answer incoming calls by pressing the home button</string>
     <string name="camera_sleep_on_release_title">Screen peek</string>
@@ -184,6 +188,8 @@
     <string name="monet_engine_color_source_both">Both (Default)</string>
     <string name="monet_engine_color_source_home">Home wallpaper</string>
     <string name="monet_engine_color_source_lock">Lock wallpaper</string>
+    <string name="monet_album_art_accent_title">Album art accent</string>
+    <string name="monet_album_art_accent_summary">Recolor the system accent from the album artwork of the currently playing song. Reverts to your wallpaper colors when playback stops.</string>
     <string name="monet_engine_color_source_preset">Preset</string>
 
     <!-- Auto pin confirm -->
@@ -376,6 +382,11 @@
     <string name="navbar_app_switch_double_tap_title">Recents double tap</string>
     <string name="navbar_edge_long_swipe_title">Edge long swipe</string>
     <string name="navbar_corner_long_swipe_title">Bottom corner swipe up</string>
+
+    <!-- Boot animation selector -->
+    <string name="boot_animation_title">Boot animation</string>
+    <string name="boot_animation_default">Default</string>
+    <string name="boot_animation_custom">RaB1D\'s Special</string>
 
     <!-- Pocket judge -->
     <string name="pocket_judge_title">Pocket detection</string>

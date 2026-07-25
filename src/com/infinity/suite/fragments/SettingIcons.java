@@ -152,7 +152,7 @@ public class SettingIcons extends SettingsPreferenceFragment implements OnPrefer
         ContentResolver resolver = getActivity().getContentResolver();
         
     int iconStyle = Settings.System.getIntForUser(resolver,
-        KEY_ICON_STYLE, 0, UserHandle.USER_CURRENT);
+        KEY_ICON_STYLE, 3, UserHandle.USER_CURRENT);
         if (mIconStylePref != null) {
             mIconStylePref.setValue(String.valueOf(iconStyle));
             updateListPreferenceSummary(mIconStylePref, iconStyle);

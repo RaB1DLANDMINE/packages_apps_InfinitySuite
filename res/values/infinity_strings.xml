@@ -602,6 +602,24 @@
     <string name="doze_pulse_on_pick_up_summary">Turns the screen on when lifted</string>
 
     <!-- Glass UI -->
-    <string name="glass_ui_title">Glass UI</string>
-    <string name="glass_ui_summary">Frosted, translucent glass style for Quick Settings, the volume panel and Settings</string>
+    <string name="glass_ui_category_title">Glass UI</string>
+    <string name="glass_ui_page_summary">Frosted, translucent look for Quick Settings, the volume panel and Settings</string>
+    <string name="glass_ui_category_system_title">System surfaces</string>
+    <string name="glass_ui_category_apps_title">Settings app</string>
+    <string name="glass_ui_qs_title">Quick Settings glass</string>
+    <string name="glass_ui_qs_summary">Frosted, translucent tiles that let the blurred shade show through</string>
+    <string name="glass_ui_settings_title">Settings glass</string>
+    <string name="glass_ui_settings_summary">Translucent glass cards with a subtle animated grain on the Settings homepage</string>
+    <string name="glass_ui_volume_title">Volume panel glass</string>
+    <string name="glass_ui_volume_summary">Frosted, blurred volume dialog that reveals the wallpaper behind it</string>
+    <string name="glass_ui_notifications_title">Notification glass</string>
+    <string name="glass_ui_notifications_summary">Frosted, translucent notification cards that reveal the blurred shade behind them</string>
+    <string name="glass_ui_noise_title">Aurora shimmer</string>
+    <string name="glass_ui_noise_summary">A subtle animated aurora in your theme colours, drifting across the glass tiles</string>
+
+    <!-- SuperVOOC charging icon color -->
+    <string name="supervooc_charging_icon_title">SuperVOOC charging icon</string>
+    <string name="supervooc_charging_icon_off">Off</string>
+    <string name="supervooc_charging_icon_rainbow">Rainbow (animated)</string>
+    <string name="supervooc_charging_icon_static">Static (accent)</string>
 </resources>

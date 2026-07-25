@@ -84,6 +84,15 @@
             android:entryValues="@array/status_bar_battery_percent_values"
             android:defaultValue="1" />
 
+        <com.infinity.support.preferences.SystemSettingListPreference
+            android:key="supervooc_charging_icon_style"
+            android:title="@string/supervooc_charging_icon_title"
+            android:summary="%s"
+            android:dialogTitle="@string/supervooc_charging_icon_title"
+            android:entries="@array/supervooc_charging_icon_entries"
+            android:entryValues="@array/supervooc_charging_icon_values"
+            android:defaultValue="1" />
+
         <Preference
             android:key="batterybar"
             android:title="@string/battery_bar_title"

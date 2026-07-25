@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
+    <!-- Boot animation selector -->
+    <string-array name="boot_animation_entries" translatable="false">
+        <item>@string/boot_animation_default</item>
+        <item>@string/boot_animation_custom</item>
+    </string-array>
+
+    <string-array name="boot_animation_values" translatable="false">
+        <item></item>
+        <item>bootanimation-custom.zip</item>
+    </string-array>
+
     <!-- Status bar - Quick pulldown -->
     <string-array name="status_bar_quick_qs_pulldown_entries" translatable="false">
         <item>@string/status_bar_quick_qs_pulldown_off</item>
@@ -325,7 +336,6 @@
         <item>@string/hardware_keys_action_search</item>
         <item>@string/hardware_keys_action_voice_search</item>
         <item>@string/hardware_keys_action_in_app_search</item>
-        <item>@string/hardware_keys_action_launch_camera</item>
         <item>@string/hardware_keys_action_sleep</item>
         <item>@string/hardware_keys_action_last_app</item>
         <item>@string/hardware_keys_action_split_screen</item>
@@ -339,6 +349,7 @@
         <item>@string/hardware_keys_action_notifications_panel</item>
         <item>@string/hardware_keys_action_expand_qs_panel</item>
         <item>@string/hardware_keys_action_ringer_modes</item>
+        <item>@string/hardware_keys_action_camera_shutter</item>
     </string-array>
 
     <string-array name="hardware_keys_action_values" translatable="false">
@@ -348,7 +359,6 @@
         <item>3</item>
         <item>4</item>
         <item>5</item>
-        <item>6</item>
         <item>7</item>
         <item>8</item>
         <item>9</item>
@@ -362,6 +372,7 @@
         <item>17</item>
         <item>18</item>
         <item>19</item>
+        <item>20</item>
     </string-array>
 
     <!-- Volume key cursor control -->
